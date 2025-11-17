@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import progresa.ejerciciouser.entity.Post;
+
+import java.util.Set;
 
 @Getter
 @Setter
@@ -11,17 +14,19 @@ import lombok.Setter;
 @NoArgsConstructor
 public class UserDto {
     private String nombre;
+    private Set<Post> posts;
     private String nickname;
+    private String rol;
 }
 
-// estructura del JSON
+// estructura del JSON con DTO
 //    {
 //        "nombre":"Jose Luis Glez Perez";
 //        "userProfileDTO":{
 //                            "nickname":"Joselu39"
 //                            };
 //    }
-//estructura del JSON
+//estructura del JSON sin DTO
 //    {
 //        "nombre":"Jose Luis Glez Perez";
 //        "nickname":"Joselu39"

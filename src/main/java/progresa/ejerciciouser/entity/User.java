@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Set;
+
 @Entity
 @Table(name = "user")
 @Getter
@@ -26,4 +28,12 @@ public class User {
     @JsonManagedReference
     @JoinColumn(name = "id_user_profile")
     private UserProfile userProfile;
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "user")
+    @JsonManagedReference // evitar los bucles infinitos
+    private Set<Post> posts;
+
+    @ManyToOne
+    @JoinColumn(name = "rol_id", unique = true)
+    private Rol rol;
 }

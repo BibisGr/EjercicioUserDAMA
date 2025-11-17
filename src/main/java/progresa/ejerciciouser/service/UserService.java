@@ -17,15 +17,14 @@ public class UserService {
     private UserRepository userRepository;
     @Autowired
     private UserProfilerepository userProfilerepository;
-// lista todos los users
-    public List<User> findAll() {
+    // lista todos los users
+    public List<User> list() {
         return userRepository.findAll();
     }
     //pregunta si el nickname ya existe
     public boolean existsByNickname(String nickname){
         return userProfilerepository.existsByNickname(nickname);
     }
-
     public Optional<User> findById(Long id){
         return userRepository.findById(id);
     }
@@ -41,7 +40,5 @@ public class UserService {
     public void update(User newUser){
         userRepository.save(newUser);
     }
-    public List<User> list() {
-        return userRepository.findAll();
-    }
+
 }
